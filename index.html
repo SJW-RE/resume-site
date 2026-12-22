@@ -101,14 +101,16 @@
     <h1>Turn your resume into a clean one-page PDF.</h1>
     <p class="sub">Paste your text, get an ATS-friendly one-page PDF in 60 seconds. No design skills needed.</p>
 
-<!-- Waitlist form (FormSubmit) -->
- <form action="https://formsubmit.co/2079aa45792b881b69fd9f40fc9b733b" method="POST">
-  <input type="hidden" name="_subject" value="New waitlist signup" />
-  <input type="hidden" name="_next" value="https://sjw-re.github.io/resume-site/?thanks=1" />
-  <input type="email" name="email" placeholder="you@example.com" required />
-  <button type="submit">Join waitlist</button>
-</form>
+<!-- Waitlist form (Web3Forms) -->
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="18250f24-8472-4bea-85ee-1825fa276380" />
+      <input type="hidden" name="subject" value="New waitlist signup" />
+      <input type="hidden" name="redirect" value="https://sjw-re.github.io/resume-site/?thanks=1" />
+      <input type="email" name="email" placeholder="you@example.com" required />
+      <button type="submit">Join waitlist</button>
+    </form>
        <p class="note">Free to try. No spam.</p>
+      <p class="note" id="thanks-msg" style="display:none;color:#1a1a1a;font-weight:600;">Thanks — you're on the list!</p>
   </main>
 
  <footer>
@@ -148,6 +150,12 @@
         banner.style.display = 'flex';
       }
     })();
+  </script>
+<script>
+    if (new URLSearchParams(location.search).get('thanks') === '1') {
+      var m = document.getElementById('thanks-msg');
+      if (m) m.style.display = 'block';
+    }
   </script>
 </body>
 </html>
